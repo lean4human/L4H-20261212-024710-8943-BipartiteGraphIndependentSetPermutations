@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$, let $i_k(G)$ be the number of its independent sets of size $k$, and let $\\alpha(G)$ be the maximum size of an independent set.",
+      "id": "independent-set-counts",
+      "lean_fragment": "  let isIndependentSet := fun {n : ℕ} (G : SimpleGraph (Fin n)) (s : Finset (Fin n)) =>\n    ∀ u ∈ s, ∀ v ∈ s, ¬ G.Adj u v\n  let independentSetCount := fun {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) =>\n    Nat.card {s : Finset (Fin n) // s.card = k ∧ isIndependentSet G s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a finite simple bipartite graph $G$",
+      "id": "finite-bipartite-witness",
+      "lean_fragment": "          ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n            (∃ color : Fin n → Bool, ∀ u v, G.Adj u v → color u ≠ color v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\alpha(G)=m$",
+      "id": "exact-independence-number",
+      "lean_fragment": "            (∃ s : Finset (Fin n), s.card = m + 1 ∧ isIndependentSet G s) ∧\n            (∀ s : Finset (Fin n), isIndependentSet G s → s.card ≤ m + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m\\ge 1$, characterize the permutations $\\pi$ of $[m]=\\{1,\\ldots,m\\}$ for which there is a finite simple bipartite graph $G$ with $\\alpha(G)=m$ and\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le\\cdots\\le i_{\\pi(m)}(G).\n$$",
+      "id": "positive-length-weak-order",
+      "lean_fragment": "      ∀ (m : ℕ) (π : Equiv.Perm (Fin (m + 1))),\n        classify (List.ofFn (fun j : Fin (m + 1) => (π j).val + 1)) = true ↔\n          ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n            (∃ color : Fin n → Bool, ∀ u v, G.Adj u v → color u ≠ color v) ∧\n            (∃ s : Finset (Fin n), s.card = m + 1 ∧ isIndependentSet G s) ∧\n            (∀ s : Finset (Fin n), isIndependentSet G s → s.card ≤ m + 1) ∧\n            Monotone (fun j : Fin (m + 1) => independentSetCount G ((π j).val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an explicit criterion in terms of the permutation and prove its necessity and sufficiency. The Lean target expresses the criterion as a single computable Boolean function of the one-line notation of the permutation, valid for all lengths.",
+      "id": "uniform-computable-criterion",
+      "lean_fragment": "  ∃ classify : List ℕ → Bool,\n    Computable classify ∧\n      ∀ (m : ℕ) (π : Equiv.Perm (Fin (m + 1))),\n        classify (List.ofFn (fun j : Fin (m + 1) => (π j).val + 1)) = true ↔\n          ∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-140b067242b104695e8c7ec37097c39f3be2abdc",
+  "reading": {
+    "en": {
+      "contribution": "The formalization asks for one computable Boolean criterion on permutations written as lists. A proof must show that the criterion accepts exactly the permutations realized by the independent set counts of finite simple bipartite graphs with the required independence number.",
+      "credit": "Taylor Ball, David Galvin, Catherine Hyry, and Kyle Weingartner posed the classification problem and observed that a bipartite graph on at least seven vertices has more independent pairs than singletons. Vadim Levit and Eugen Mandrescu showed that the counts decrease weakly from the index obtained by doubling the independence number, subtracting one, dividing by three, and rounding up. Arnab Bhattacharyya and Jeff Kahn disproved the earlier unimodality conjecture for bipartite graphs.",
+      "motivation": "When independent sets are counted by size, bipartiteness constrains how the counts can be ordered. A full characterization would determine which orders occur and would account for ties.",
+      "statement": "For a finite simple graph $G$, let $i_k(G)$ be the number of its independent sets of size $k$, and let $\\alpha(G)$ be the maximum size of an independent set. For each $m\\ge 1$, characterize the permutations $\\pi$ of $[m]=\\{1,\\ldots,m\\}$ for which there is a finite simple bipartite graph $G$ with $\\alpha(G)=m$ and\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le\\cdots\\le i_{\\pi(m)}(G).\n$$\nGive an explicit criterion in terms of the permutation and prove its necessity and sufficiency. The Lean target expresses the criterion as a single computable Boolean function of the one-line notation of the permutation, valid for all lengths.",
+      "title": "Classifying independent set permutations of bipartite graphs"
+    },
+    "zh": {
+      "contribution": "形式化目标要求给出一个接收排列单行记法的统一可计算布尔判据。证明须说明，判据接受的恰是独立数等于排列长度的有限简单二部图能够实现的独立集计数排列。",
+      "credit": "Taylor Ball、David Galvin、Catherine Hyry 和 Kyle Weingartner 提出分类问题，并指出至少有七个顶点的二部图中，二元独立集多于单元独立集。Vadim Levit 和 Eugen Mandrescu 证明独立集计数从指定下标起弱递减。该下标的求法是将独立数乘二、减一、除以三，再向上取整。Arnab Bhattacharyya 和 Jeff Kahn 否证了较早的二部图独立集序列普遍单峰猜想。",
+      "motivation": "按大小计数独立集时，二部性会限制各项计数的相对顺序。完整刻画将说明哪些排列能够实现，并处理计数并列的情况。",
+      "statement": "对有限简单图 $G$，记 $i_k(G)$ 为其大小为 $k$ 的独立集个数，记 $\\alpha(G)$ 为独立集的最大大小。对每个 $m\\ge 1$，刻画 $[m]=\\{1,\\ldots,m\\}$ 上的哪些排列 $\\pi$ 能由某个满足 $\\alpha(G)=m$ 的有限简单二部图 $G$ 实现，即满足\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le\\cdots\\le i_{\\pi(m)}(G).\n$$\n请给出只依赖于排列的明确判据，并证明其必要性与充分性。Lean 目标用一个可计算的布尔函数表达判据，以排列的单行记法为输入，适用于所有长度。",
+      "title": "刻画二部图的独立集排列"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024710-8943-BipartiteGraphIndependentSetPermutations",
+  "review_scope": {
+    "boundary_cases": "The single-position input is included. Equal counts are allowed, size zero is excluded, and isolated vertices and disconnected graphs are permitted.",
+    "correspondence": {
+      "conclusion": "A uniform computable criterion must accept a permutation exactly when there exists an allowable witness whose counts are weakly increasing in that permutation order.",
+      "correspondence": "The successor finite type encodes positive lengths, finite graph labels are without loss of generality, and shifted indices and monotonicity encode the page two weak comparison.",
+      "definitions": "Independent sets are vertex subsets with pairwise nonadjacency. Counts are indexed by exact positive subset size up to the maximum.",
+      "hypotheses": "For every positive length and each permutation, allowable witnesses are finite simple bipartite graphs whose independence number equals that length.",
+      "reviewer": "site-review-ScGYtf8aabvWs9IsmTygqcbUzjDQAFB_0V_msboVweE",
+      "scope": "The source fixes the realizability class and leaves the form of characterization open. The formal target verifies equivalence for a single computable criterion on all valid permutation lists.",
+      "source_statement": "Problem Four dot Five on page sixteen of the second author manuscript asks to characterize the independent set permutations of bipartite graphs using the page two definition."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite types, simple graphs, cardinalities, permutations, list computability and monotonicity.",
+    "domains": "Finite simple graphs are represented on a labeled finite vertex type of existential size. The permutation length is positive and the input list uses positive integer labels.",
+    "nonvacuity": "A single isolated vertex realizes the length-one permutation. The maximum size conditions require an actual independent set in the graph.",
+    "preparer": "site-publication-140b067242b104695e8c7ec37097c39f3be2abdc",
+    "reviewer": "site-review-ScGYtf8aabvWs9IsmTygqcbUzjDQAFB_0V_msboVweE",
+    "source_sha256": "d92ddf0ddfcaa912c476e12b12ad4d380e0639c1a907f0625a4ba8820705eb85",
+    "target_digest": "71e38e4c6fb698a3b7dfd71ec418d1942a3c55321f2f778e43c071a89f5dc784"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taylor Ball",
+      "David Galvin",
+      "Catherine Hyry",
+      "Kyle Weingartner"
+    ],
+    "locator": "Section Four, Problem Four dot Five, page sixteen of the second author manuscript version. The definition is in Section One, Equation One and the following paragraphs on page two.",
+    "path": "README.md",
+    "prior_credit": "Ball, Galvin, Hyry, and Weingartner posed the classification problem and noted an obstruction involving the counts of singletons and pairs. Levit and Mandrescu proved weak decrease on the terminal third of the sequence. Bhattacharyya and Kahn disproved the earlier bipartite unimodality conjecture.",
+    "revision": "140b067242b104695e8c7ec37097c39f3be2abdc",
+    "sha256": "d92ddf0ddfcaa912c476e12b12ad4d380e0639c1a907f0625a4ba8820705eb85"
+  },
+  "source_digest": "d92ddf0ddfcaa912c476e12b12ad4d380e0639c1a907f0625a4ba8820705eb85",
+  "sources": {
+    "README.md": {
+      "sha256": "d92ddf0ddfcaa912c476e12b12ad4d380e0639c1a907f0625a4ba8820705eb85"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isIndependentSet := fun {n : ℕ} (G : SimpleGraph (Fin n)) (s : Finset (Fin n)) =>\n    ∀ u ∈ s, ∀ v ∈ s, ¬ G.Adj u v\n  let independentSetCount := fun {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) =>\n    Nat.card {s : Finset (Fin n) // s.card = k ∧ isIndependentSet G s}\n  ∃ classify : List ℕ → Bool,\n    Computable classify ∧\n      ∀ (m : ℕ) (π : Equiv.Perm (Fin (m + 1))),\n        classify (List.ofFn (fun j : Fin (m + 1) => (π j).val + 1)) = true ↔\n          ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n            (∃ color : Fin n → Bool, ∀ u v, G.Adj u v → color u ≠ color v) ∧\n            (∃ s : Finset (Fin n), s.card = m + 1 ∧ isIndependentSet G s) ∧\n            (∀ s : Finset (Fin n), isIndependentSet G s → s.card ≤ m + 1) ∧\n            Monotone (fun j : Fin (m + 1) => independentSetCount G ((π j).val + 1))\n",
+    "state": "preparing",
+    "target_digest": "71e38e4c6fb698a3b7dfd71ec418d1942a3c55321f2f778e43c071a89f5dc784"
+  },
+  "target_id": "proposition"
+}
