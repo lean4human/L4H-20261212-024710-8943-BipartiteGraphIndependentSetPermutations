@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024710-8943-BipartiteGraphIndependentSetPermutations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, let $i_k(G)$ be the number of its independent sets of size $k$, and let $\\alpha(G)$ be the maximum size of an independent set. For each $m\\ge 1$, characterize the permutations $\\pi$ of $[m]=\\{1,\\ldots,m\\}$ for which there is a finite simple bipartite graph $G$ with $\\alpha(G)=m$ and\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le\\cdots\\le i_{\\pi(m)}(G).\n$$\nGive an explicit criterion in terms of the permutation and prove its necessity and sufficiency. The Lean target expresses the criterion as a single computable Boolean function of the one-line notation of the permutation, valid for all lengths.",
+          "title": "Classifying independent set permutations of bipartite graphs",
+          "value": "A characterization would determine exactly how bipartiteness constrains the relative order of independent set counts at different sizes."
+        },
+        "zh": {
+          "statement": "对有限简单图 $G$，记 $i_k(G)$ 为其大小为 $k$ 的独立集个数，记 $\\alpha(G)$ 为独立集的最大大小。对每个 $m\\ge 1$，刻画 $[m]=\\{1,\\ldots,m\\}$ 上的哪些排列 $\\pi$ 能由某个满足 $\\alpha(G)=m$ 的有限简单二部图 $G$ 实现，即满足\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le\\cdots\\le i_{\\pi(m)}(G).\n$$\n请给出只依赖于排列的明确判据，并证明其必要性与充分性。Lean 目标用一个可计算的布尔函数表达判据，以排列的单行记法为输入，适用于所有长度。",
+          "title": "刻画二部图的独立集排列",
+          "value": "完整刻画将确定二部性对不同大小的独立集计数之间的相对次序施加哪些限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taylor Ball",
+          "David Galvin",
+          "Catherine Hyry",
+          "Kyle Weingartner"
+        ],
+        "locator": "Section Four, Problem Four dot Five, page sixteen of the second author manuscript version. The definition is in Section One, Equation One and the following paragraphs on page two.",
+        "path": "README.md",
+        "prior_credit": "Ball, Galvin, Hyry, and Weingartner posed the classification problem and noted an obstruction involving the counts of singletons and pairs. Levit and Mandrescu proved weak decrease on the terminal third of the sequence. Bhattacharyya and Kahn disproved the earlier bipartite unimodality conjecture.",
+        "revision": "140b067242b104695e8c7ec37097c39f3be2abdc",
+        "sha256": "d92ddf0ddfcaa912c476e12b12ad4d380e0639c1a907f0625a4ba8820705eb85"
+      },
+      "state": "preparing",
+      "target_digest": "71e38e4c6fb698a3b7dfd71ec418d1942a3c55321f2f778e43c071a89f5dc784"
+    }
+  }
 }
