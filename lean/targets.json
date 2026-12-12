@@ -24,6 +24,30 @@
           "value": "完整刻画将确定二部性对不同大小的独立集计数之间的相对次序施加哪些限制。"
         }
       },
+      "review": {
+        "boundary_cases": "The single-position input is included. Equal counts are allowed, size zero is excluded, and isolated vertices and disconnected graphs are permitted.",
+        "correspondence": {
+          "conclusion": "A uniform computable criterion must accept a permutation exactly when there exists an allowable witness whose counts are weakly increasing in that permutation order.",
+          "correspondence": "The successor finite type encodes positive lengths, finite graph labels are without loss of generality, and shifted indices and monotonicity encode the page two weak comparison.",
+          "definitions": "Independent sets are vertex subsets with pairwise nonadjacency. Counts are indexed by exact positive subset size up to the maximum.",
+          "hypotheses": "For every positive length and each permutation, allowable witnesses are finite simple bipartite graphs whose independence number equals that length.",
+          "reviewer": "site-review-ScGYtf8aabvWs9IsmTygqcbUzjDQAFB_0V_msboVweE",
+          "scope": "The source fixes the realizability class and leaves the form of characterization open. The formal target verifies equivalence for a single computable criterion on all valid permutation lists.",
+          "source_statement": "Problem Four dot Five on page sixteen of the second author manuscript asks to characterize the independent set permutations of bipartite graphs using the page two definition."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite types, simple graphs, cardinalities, permutations, list computability and monotonicity.",
+        "domains": "Finite simple graphs are represented on a labeled finite vertex type of existential size. The permutation length is positive and the input list uses positive integer labels.",
+        "evidence": {
+          "audit_sha256": "a0df14234e66d3e31865acc5e47a4c8eace53a159d78b18c329c0931bb7f0f3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1b623d5bd6aa22652a3f833fda8a52aa1b9935399876ab816f14ec1c028cbf96"
+        },
+        "nonvacuity": "A single isolated vertex realizes the length-one permutation. The maximum size conditions require an actual independent set in the graph.",
+        "preparer": "site-publication-140b067242b104695e8c7ec37097c39f3be2abdc",
+        "reviewer": "site-review-ScGYtf8aabvWs9IsmTygqcbUzjDQAFB_0V_msboVweE",
+        "source_sha256": "d92ddf0ddfcaa912c476e12b12ad4d380e0639c1a907f0625a4ba8820705eb85",
+        "target_digest": "71e38e4c6fb698a3b7dfd71ec418d1942a3c55321f2f778e43c071a89f5dc784"
+      },
       "source": {
         "authors": [
           "Taylor Ball",
@@ -37,7 +61,7 @@
         "revision": "140b067242b104695e8c7ec37097c39f3be2abdc",
         "sha256": "d92ddf0ddfcaa912c476e12b12ad4d380e0639c1a907f0625a4ba8820705eb85"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71e38e4c6fb698a3b7dfd71ec418d1942a3c55321f2f778e43c071a89f5dc784"
     }
   }

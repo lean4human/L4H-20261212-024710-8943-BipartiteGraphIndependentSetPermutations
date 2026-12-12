@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The helper can count the empty set, while the permutation accesses sizes from one through the positive independence number.",
+      "clause": "independent-set-counts",
+      "conclusion": "The natural cardinality of the subtype is the number of independent vertex sets with the specified size.",
+      "definitions": "The predicate checks nonadjacency for every pair of members, and the finite subtype combines that condition with exact cardinality.",
+      "dependencies": "The count uses finite vertex sets and natural cardinality from the pinned Mathlib library.",
+      "hypotheses": "A simple graph is undirected and loopless, so the pairwise test can include a vertex paired with itself.",
+      "nonvacuity": "In a graph with a single vertex the singleton is independent, and the size one count equals one.",
+      "quantifiers": "For a fixed finite graph and a fixed size the count includes every independent vertex subset of exactly that size.",
+      "scope_and_credit": "The counting convention is the definition after equation one on page two of the Ball and coauthors manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty color classes, isolated vertices and disconnected graphs are allowed. An empty graph cannot attain a positive independence number.",
+      "clause": "finite-bipartite-witness",
+      "conclusion": "The graph supplying the counts must be bipartite, with the graph and its coloring allowed to depend on the permutation.",
+      "definitions": "A simple graph on a finite type presents a labeled finite simple graph, and Boolean colors give its two vertex parts.",
+      "dependencies": "The graph witness uses Mathlib simple graphs on finite types, and the coloring condition uses Boolean inequality.",
+      "hypotheses": "Every adjacent pair has different colors. Finite simple bipartite graphs admit such a coloring after relabeling.",
+      "nonvacuity": "The single-vertex graph is an admissible finite simple bipartite graph with no adjacency constraints on its color.",
+      "quantifiers": "After the input permutation is fixed, the graph order, graph and valid two coloring are existentially quantified.",
+      "scope_and_credit": "Problem Four dot Five on page sixteen imposes bipartiteness on the finite simple graphs from the definition on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest required independence number is one. The positive-size witness rules out the graph with no vertices.",
+      "clause": "exact-independence-number",
+      "conclusion": "Attainment together with the universal bound makes the maximum independent set size exactly the permutation length.",
+      "definitions": "The independence number is the maximum cardinality among independent vertex sets.",
+      "dependencies": "Exact size uses finite-set cardinality, natural order and the local independence predicate throughout.",
+      "hypotheses": "The size witness and the upper bound use the same graph and the same pairwise nonadjacency condition.",
+      "nonvacuity": "On an edgeless graph with the specified positive number of vertices, the full vertex set attains the bound on every subset.",
+      "quantifiers": "There exists an independent set of the required size, and every independent set in the same graph is bounded by that size.",
+      "scope_and_credit": "The definition on page two indexes the independent set sequence by the exact size of a largest independent set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sole permutation of one position imposes no comparison between distinct positions. There is no size zero index.",
+      "clause": "positive-length-weak-order",
+      "conclusion": "Monotonicity over positions gives the displayed weak chain in forward permutation order, using transitivity for nonadjacent comparisons.",
+      "definitions": "The successor length covers the positive integers, and each permuted finite index is increased by one before accessing the count.",
+      "dependencies": "Finite index order and natural number order are those of Mathlib. The count expression uses the permutation images in order.",
+      "hypotheses": "The weak chain permits ties and compares only positive sizes in the selected graph. The same graph supplies all counts.",
+      "nonvacuity": "The one-vertex graph realizes the unique length-one permutation. For longer lengths the comparisons constrain the same witness.",
+      "quantifiers": "Every positive length and every permutation of that length is tested. Comparisons range over positions in the finite input order.",
+      "scope_and_credit": "Equation one on page two governs the weak ordering for Problem Four dot Five. The paper discusses strict realizations separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tested inputs are the permutations of length one. Lists of length zero are outside the mathematical question.",
+      "clause": "uniform-computable-criterion",
+      "conclusion": "A true result implies existence of a realizing finite simple bipartite graph, and existence of any such witness forces a true result.",
+      "definitions": "The input is a list of natural numbers in one-line notation, obtained from the permuted positions by shifting their values up by one.",
+      "dependencies": "Mathlib computability on natural-number lists formalizes effectiveness. The function takes the input list alone.",
+      "hypotheses": "The equivalence is asserted for lists coming from actual permutations. Other lists have no prescribed output.",
+      "nonvacuity": "The equivalence requires the criterion to accept the single-position permutation, since a single isolated vertex realizes it.",
+      "quantifiers": "One computable Boolean function is quantified before all choices of positive length and all permutations of each length.",
+      "scope_and_credit": "The source asks for a characterization and leaves its form open. The frozen manuscript expresses it as a uniform effective test with a proof of equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b623d5bd6aa22652a3f833fda8a52aa1b9935399876ab816f14ec1c028cbf96",
+  "repository": "lean4human/L4H-20261212-024710-8943-BipartiteGraphIndependentSetPermutations",
+  "reviewer_operation": "site-review-ScGYtf8aabvWs9IsmTygqcbUzjDQAFB_0V_msboVweE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author manuscript states the complete classification request in Problem Four dot Five on page sixteen. Equation one and the following definition on page two supply finite simple graphs, the exact independence number, positive sizes, and weak comparison with ties. The frozen manuscript and target cover those conditions, including the existential bipartite witness and both directions of the classification. The uniform computable criterion formalizes the characterization and leaves the choice of test to the solution.",
+  "source_digest": "d92ddf0ddfcaa912c476e12b12ad4d380e0639c1a907f0625a4ba8820705eb85",
+  "target_id": "proposition"
+}
